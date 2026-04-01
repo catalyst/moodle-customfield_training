@@ -49,7 +49,7 @@ final class framework_test extends \advanced_testcase {
         $this->assertSame(null, $framework->idnumber);
         $this->assertSame('', $framework->description);
         $this->assertSame('1', $framework->descriptionformat);
-        $this->assertSame('0', $framework->public);
+        $this->assertSame('0', $framework->pub);
         $this->assertSame($data['requiredtraining'], $framework->requiredtraining);
         $this->assertSame('0', $framework->restrictedcompletion);
         $this->assertSame('0', $framework->archived);
@@ -63,7 +63,7 @@ final class framework_test extends \advanced_testcase {
             'idnumber' => 'f2',
             'requiredtraining' => '10',
             'description' => 'pokus',
-            'public' => '1',
+            'pub' => '1',
             'restrictedcompletion' => '1',
             'archived' => '1',
         ];
@@ -75,7 +75,7 @@ final class framework_test extends \advanced_testcase {
         $this->assertSame($data['idnumber'], $framework->idnumber);
         $this->assertSame($data['description'], $framework->description);
         $this->assertSame('1', $framework->descriptionformat);
-        $this->assertSame($data['public'], $framework->public);
+        $this->assertSame($data['pub'], $framework->pub);
         $this->assertSame($data['requiredtraining'], $framework->requiredtraining);
         $this->assertSame($data['restrictedcompletion'], $framework->restrictedcompletion);
         $this->assertSame($data['archived'], $framework->archived);
@@ -140,7 +140,7 @@ final class framework_test extends \advanced_testcase {
             'idnumber' => 'f2',
             'requiredtraining' => '10',
             'description' => 'pokus',
-            'public' => '1',
+            'pub' => '1',
             'restrictedcompletion' => '1',
             'archived' => '1',
         ];
@@ -151,7 +151,7 @@ final class framework_test extends \advanced_testcase {
         $this->assertSame($data['idnumber'], $framework->idnumber);
         $this->assertSame($data['description'], $framework->description);
         $this->assertSame('1', $framework->descriptionformat);
-        $this->assertSame($data['public'], $framework->public);
+        $this->assertSame($data['pub'], $framework->pub);
         $this->assertSame($data['requiredtraining'], $framework->requiredtraining);
         $this->assertSame($data['restrictedcompletion'], $framework->restrictedcompletion);
         $this->assertSame($data['archived'], $framework->archived);
@@ -163,7 +163,7 @@ final class framework_test extends \advanced_testcase {
             'idnumber' => 'f2',
             'requiredtraining' => '10',
             'description' => 'pokus',
-            'public' => '1',
+            'pub' => '1',
             'restrictedcompletion' => '0',
             'archived' => '0',
         ];
@@ -174,7 +174,7 @@ final class framework_test extends \advanced_testcase {
         $this->assertSame($data['idnumber'], $framework->idnumber);
         $this->assertSame($data['description'], $framework->description);
         $this->assertSame('1', $framework->descriptionformat);
-        $this->assertSame($data['public'], $framework->public);
+        $this->assertSame($data['pub'], $framework->pub);
         $this->assertSame($data['requiredtraining'], $framework->requiredtraining);
         $this->assertSame($data['restrictedcompletion'], $framework->restrictedcompletion);
         $this->assertSame($data['archived'], $framework->archived);

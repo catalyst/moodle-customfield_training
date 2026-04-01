@@ -169,7 +169,7 @@ foreach ($frameworksinfo['frameworks'] as $framework) {
     $row[] = s($framework->idnumber);
     $row[] = format_text($framework->description, $framework->descriptionformat, ['context' => $pcontext]);
     $row[] = $DB->count_records('customfield_training_fields', ['frameworkid' => $framework->id]);
-    $row[] = ($framework->public ? get_string('yes') : get_string('no'));
+    $row[] = ($framework->pub ? get_string('yes') : get_string('no'));
     $row[] = $framework->requiredtraining;
     $row[] = ($framework->restrictedcompletion ? get_string('yes') : get_string('no'));
     $data[] = $row;

@@ -50,7 +50,7 @@ final class core_course_course extends base {
                   JOIN {customfield_data} cd ON cd.instanceid = cc.course AND cd.intvalue > 0
                   JOIN {customfield_field} cf ON cf.id = cd.fieldid AND cf.type = 'training'
                   JOIN {customfield_category} cat ON cat.id = cf.categoryid AND cat.component = 'core_course' AND cat.area = 'course'
-                  JOIN {user} u ON u.id = cc.userid AND u.deleted = 0 AND u.confirmed = 1   
+                  JOIN {user} u ON u.id = cc.userid AND u.deleted = 0 AND u.confirmed = 1
              LEFT JOIN {customfield_training_completions} ctc ON ctc.fieldid = cd.fieldid AND ctc.instanceid = cd.instanceid AND ctc.userid = cc.userid
                  WHERE ctc.id IS NULL AND cc.timecompleted IS NOT NULL
               ORDER BY cc.timecompleted ASC";
@@ -83,6 +83,7 @@ final class core_course_course extends base {
         $DB->execute($sql);
 
         // Sync completion dates.
+        // We need two variants here, due to update syntax differences.
         $sql = "UPDATE {customfield_training_completions} ctc
                    SET timecompleted = (
 
@@ -95,7 +96,7 @@ final class core_course_course extends base {
 
                    )
                  WHERE EXISTS (
-                     
+
                         SELECT cc.id
                           FROM {course_completions} cc
                           JOIN {customfield_data} cd ON cd.instanceid = cc.course
@@ -103,10 +104,38 @@ final class core_course_course extends base {
                           JOIN {customfield_category} cat ON cat.id = cf.categoryid AND cat.component = 'core_course' AND cat.area = 'course'
                          WHERE ctc.fieldid = cf.id AND ctc.instanceid = cd.instanceid AND ctc.userid = cc.userid
                                AND ctc.timecompleted <> cc.timecompleted AND cc.timecompleted IS NOT NULL
-                     
+
                  )
         ";
-        $DB->execute($sql);
+
+        $mssql_sql = "UPDATE ctc
+                   SET timecompleted = (
+
+                        SELECT cc.timecompleted
+                          FROM {course_completions} cc
+                          JOIN {customfield_data} cd ON cd.instanceid = cc.course
+                          JOIN {customfield_field} cf ON cf.id = cd.fieldid AND cf.type = 'training'
+                          JOIN {customfield_category} cat ON cat.id = cf.categoryid AND cat.component = 'core_course' AND cat.area = 'course'
+                         WHERE ctc.fieldid = cf.id AND ctc.instanceid = cd.instanceid AND ctc.userid = cc.userid
+
+        )
+                FROM {customfield_training_completions} ctc
+                 WHERE EXISTS (
+                        SELECT cc.id
+                          FROM {course_completions} cc
+                          JOIN {customfield_data} cd ON cd.instanceid = cc.course
+                          JOIN {customfield_field} cf ON cf.id = cd.fieldid AND cf.type = 'training'
+                          JOIN {customfield_category} cat ON cat.id = cf.categoryid AND cat.component = 'core_course' AND cat.area = 'course'
+                         WHERE ctc.fieldid = cf.id AND ctc.instanceid = cd.instanceid AND ctc.userid = cc.userid
+                               AND ctc.timecompleted <> cc.timecompleted AND cc.timecompleted IS NOT NULL
+                 )
+        ";
+
+        if ($DB->get_dbfamily() === 'mssql') {
+            $DB->execute($mssql_sql);
+        } else {
+            $DB->execute($sql);
+        }
     }
 
     /**

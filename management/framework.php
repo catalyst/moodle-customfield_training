@@ -83,7 +83,7 @@ if ($framework->idnumber === null) {
 }
 echo '<dt class="col-3">' . get_string('idnumber') . ':</dt><dd class="col-9">' . $idnumber . '</dd>';
 echo '<dt class="col-3">' . get_string('public', 'customfield_training') . ':</dt><dd class="col-9">'
-    . ($framework->public ? get_string('yes') : get_string('no')) . '</dd>';
+    . ($framework->pub ? get_string('yes') : get_string('no')) . '</dd>';
 echo '<dt class="col-3">' . get_string('context', 'role') . ':</dt><dd class="col-9">' . $context->get_context_name(false) . '</dd>';
 echo '<dt class="col-3">' . get_string('requiredtraining', 'customfield_training') . ':</dt><dd class="col-9">' . number_format($framework->requiredtraining, 0, '', ' ') . '</dd>';
 echo '<dt class="col-3">' . get_string('restrictedcompletion', 'customfield_training') . ':</dt><dd class="col-9">'
