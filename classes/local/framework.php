@@ -71,9 +71,9 @@ final class framework {
         if ($record->restrictedcompletion !== 0 && $record->restrictedcompletion !== 1) {
             throw new \invalid_parameter_exception('framework restrictedcompletion must be 1 or 0');
         }
-        
-        $record->public = (int)($data->public ?? 0);
-        if ($record->public !== 0 && $record->public !== 1) {
+
+        $record->pub = (int)($data->pub ?? 0);
+        if ($record->pub !== 0 && $record->pub !== 1) {
             throw new \invalid_parameter_exception('framework public must be 1 or 0');
         }
 
@@ -158,9 +158,9 @@ final class framework {
                 throw new \invalid_parameter_exception('framework restrictedcompletion must be 1 or 0');
             }
         }
-        if (property_exists($data, 'public')) {
-            $record->public = (int)$data->public;
-            if ($record->public !== 0 && $record->public !== 1) {
+        if (property_exists($data, 'pub')) {
+            $record->pub = (int)$data->pub;
+            if ($record->pub !== 0 && $record->pub !== 1) {
                 throw new \invalid_parameter_exception('framework public must be 1 or 0');
             }
         }

@@ -25,7 +25,7 @@
  */
 
 $plugin->component = 'customfield_training';
-$plugin->version   = 2024091400;
+$plugin->version   = 2024091400.01;
 $plugin->requires  = 2024100700; // 4.5.0
 $plugin->supported = [405, 405];
 
